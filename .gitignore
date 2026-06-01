@@ -1,0 +1,30 @@
+﻿# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor folders
+.vscode/
+.idea/
+
+# Node dependencies and logs (common in web projects)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build outputs
+dist/
+build/
+
+# Environment files
+.env
+
+# Temporary files
+*.tmp
+*.log
+*.swp
+*.swo
+*.bak

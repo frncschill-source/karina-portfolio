@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>About — Karina</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='36' fill='%23fff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+    <link href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&family=Pinyon+Script&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        html,body{height:100%}
+        body{
+            background:#000000;
+            color:#ffffff;
+            font-family:'DM Sans',sans-serif;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            line-height:1.6;
+        }
+        /* Ensure all media scale responsively to avoid horizontal overflow on small screens */
+        img, picture, video {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* Navigation */
+        nav{position:fixed;top:0;width:100%;padding:1.25rem 2rem;display:flex;justify-content:center;gap:2.5rem;z-index:120;background:transparent}
+        nav a{color:#fff;text-decoration:none;font-weight:500;font-size:0.95rem;transition:opacity .2s;border-bottom:2px solid transparent;padding-bottom:2px}
+        nav a:hover{opacity:.7}
+        nav a.active{opacity:.6;border-bottom:2px solid #fff}
+
+        .menu-toggle{display:none;position:absolute;right:1.5rem;top:1.25rem;background:transparent;border:none;color:#fff;font-size:1.9rem;cursor:pointer;z-index:130}
+        .nav-links{display:flex;gap:2.5rem;align-items:center}
+        .nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.98);display:flex;justify-content:center;align-items:center;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-20px);transition:opacity .35s ease,transform .35s ease,visibility .35s ease;z-index:125}
+        .nav-overlay.show{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+        .nav-overlay-inner{display:flex;flex-direction:column;gap:2rem;align-items:center;text-align:center}
+        .nav-overlay-inner a{color:#fff;text-decoration:none;font-size:2rem;letter-spacing:1px}
+        .nav-overlay-inner a:hover{opacity:.7}
+        .nav-overlay-close{position:absolute;top:1.5rem;right:1.5rem;background:transparent;border:none;color:#fff;font-size:2rem;cursor:pointer}
+
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        .scroll-fade{opacity:0;animation:fadeInUp .8s ease-out forwards}
+
+        main{padding-top:6rem;padding-bottom:4rem}
+
+        .about-wrap{max-width:1100px;margin:0 auto;padding:2rem 1rem;display:grid;grid-template-columns:320px 1fr;gap:2.5rem;align-items:center;opacity:0;animation:fadeInUp .8s ease-out .1s forwards}
+
+        .headshot{width:280px;height:280px;border-radius:50%;overflow:hidden;display:block;margin-left:auto;margin-right:auto}
+        .headshot img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(100%) contrast(1.02)}
+
+        .bio{color:#fff}
+        .bio p{margin-bottom:1rem;font-size:1.05rem}
+
+        /* Testimonial full-width */
+        .testimonial{margin-top:3rem;padding:3rem 1rem 2rem;text-align:center;opacity:0;animation:fadeInUp .8s ease-out forwards}
+        .quote{font-family:'Pinyon Script',cursive;font-size:2.4rem;margin-bottom:1rem;line-height:1.1}
+        .attribution{font-family:'DM Sans',sans-serif;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;color:#fff;opacity:0.95}
+
+        /* Responsive: stack on small screens */
+        @media (max-width:768px){
+            .about-wrap{grid-template-columns:1fr;gap:1.5rem;align-items:start}
+            .headshot{width:220px;height:220px;margin:0 auto}
+            .quote{font-size:2rem}
+        }
+        @media (max-width:720px){.nav-links{display:none}.menu-toggle{display:flex}nav{justify-content:flex-end;padding:1rem 1rem}}
+        @media (max-width:480px){.headshot{width:180px;height:180px}.quote{font-size:1.6rem}.bio p{font-size:1rem;padding:0 0.25rem}}
+
+        /* Scroll-to-top button */
+        .scroll-to-top{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:#fff;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .2s ease;z-index:99}
+        .scroll-to-top.show{opacity:.8;pointer-events:auto}
+        .scroll-to-top:hover{opacity:1;transform:translateY(-3px)}
+        .scroll-to-top::before{content:'↑';color:#000;font-size:1.3rem;font-weight:bold;line-height:1}
+        @media (max-width:600px){.scroll-to-top{bottom:1.5rem;right:1.5rem;width:40px;height:40px}}
+
+        /* Accessibility focus */
+        a:focus,button:focus{outline:2px solid rgba(255,255,255,0.12);outline-offset:2px}
+    </style>
+</head>
+<body>
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"></button>
+
+    <nav id="main-nav" class="main-nav">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰</button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true">
+        <div class="nav-overlay-inner">
+            <button class="nav-overlay-close" id="closeMenu" aria-label="Close navigation menu">×</button>
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            const nav = document.getElementById('main-nav');
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const links = nav.querySelectorAll('a');
+            links.forEach(link => {
+                const href = link.getAttribute('href');
+                if(href === currentPage || (currentPage === '' && href === 'index.html')) {
+                    link.classList.add('active');
+                }
+            });
+        })();
+
+        // Mobile hamburger menu
+        (function(){
+            const menuToggle = document.getElementById('menuToggle');
+            const navOverlay = document.getElementById('navOverlay');
+            const closeMenu = document.getElementById('closeMenu');
+            const overlayLinks = navOverlay.querySelectorAll('a');
+
+            function openMenu(){
+                navOverlay.classList.add('show');
+                navOverlay.setAttribute('aria-hidden','false');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeMenuOverlay(){
+                navOverlay.classList.remove('show');
+                navOverlay.setAttribute('aria-hidden','true');
+                document.body.style.overflow = '';
+            }
+
+            menuToggle.addEventListener('click', openMenu);
+            closeMenu.addEventListener('click', closeMenuOverlay);
+            overlayLinks.forEach(link => link.addEventListener('click', closeMenuOverlay));
+
+            window.addEventListener('keydown', (event) => {
+                if(event.key === 'Escape' && navOverlay.classList.contains('show')) {
+                    closeMenuOverlay();
+                }
+            });
+        })();
+    </script>
+
+    <main>
+        <header style="max-width:1100px;margin:0 auto;padding:1.5rem 1rem;text-align:center">
+            <a href="index.html" style="text-decoration:none;color:#fff;display:inline-block;font-family:'Viaoda Libre',serif;font-size:2rem;margin-bottom:1.5rem">
+                Karina
+            </a>
+        </header>
+        <section class="about-wrap">
+            <div class="headshot" aria-hidden="true">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23222222'/%3E%3Ctext x='200' y='210' font-family='Arial' font-size='28' fill='%23666666' text-anchor='middle' dominant-baseline='middle'%3EHeadshot%3C/text%3E%3C/svg%3E" alt="Karina headshot placeholder">
+            </div>
+
+            <div class="bio">
+                <p>
+                    I'm Karina, a wedding photographer who believes in quiet moments and honest emotions. I specialise in timeless, narrative-driven photography that focuses on connection rather than posed perfection. Over the years I've worked with couples across intimate gatherings and grand celebrations, always aiming to tell each story with sensitivity and compositional clarity.
+                </p>
+                <p>
+                    My approach blends documentary awareness with an editorial eye — seeking authentic gestures, meaningful glances, and the small details that hold memory. I value collaboration, calm direction, and giving couples the space to be themselves so the images that remain are as genuine as the day felt.
+                </p>
+            </div>
+        </section>
+
+        <section class="testimonial" aria-label="Testimonial">
+            <div class="quote">"Karina captured our day with such gentle artistry — every photo feels like a memory we can step back into."</div>
+            <div class="attribution">— olivia &amp; marc, 2025</div>
+        </section>
+    </main>
+
+    <script>
+        // Scroll-triggered fade-in animations
+        (function(){
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.scroll-fade').forEach(el => {
+                observer.observe(el);
+            });
+        })();
+
+        // Scroll-to-top button
+        (function(){
+            const btn = document.getElementById('scrollToTop');
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 400) {
+                    btn.classList.add('show');
+                } else {
+                    btn.classList.remove('show');
+                }
+            });
+            btn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+    </script>
+</body>
+</html>

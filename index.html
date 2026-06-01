@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karina</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='36' fill='%23fff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+    <link href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&family=Pinyon+Script&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        /* Ensure all media scale responsively to avoid horizontal overflow on small screens */
+        img, picture, video {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            z-index: 100;
+            background: transparent;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: opacity 0.3s ease;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 2px;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        nav a.active {
+            opacity: 0.6;
+            border-bottom: 2px solid #FFFFFF;
+        }
+
+        .menu-toggle {
+            display: none;
+            position: absolute;
+            right: 1.5rem;
+            top: 1.25rem;
+            background: transparent;
+            border: none;
+            color: #FFFFFF;
+            font-size: 1.9rem;
+            cursor: pointer;
+            z-index: 130;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.98);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-20px);
+            transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+            z-index: 125;
+        }
+
+        .nav-overlay.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .nav-overlay-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+            text-align: center;
+        }
+
+        .nav-overlay-inner a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-overlay-inner a:hover {
+            opacity: 0.7;
+        }
+
+        .nav-overlay-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: transparent;
+            border: none;
+            color: #FFFFFF;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 720px) {
+            nav {
+                justify-content: flex-end;
+                padding: 1rem 1rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-fade-in-delay { animation-delay: 0.15s; }
+        .animate-fade-in-delay-2 { animation-delay: 0.3s; }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23111111" width="1200" height="800"/></svg>');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero-name {
+            font-family: 'Viaoda Libre', serif;
+            font-size: 5rem;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+        }
+
+        .hero-tagline {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 2.5rem;
+            color: #FFFFFF;
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.4s forwards;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #FFFFFF;
+            letter-spacing: 0.3px;
+        }
+
+        .scroll-fade {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-family: 'Viaoda Libre', serif;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #FFFFFF;
+            letter-spacing: 1px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .gallery-thumbnail {
+            position: relative;
+            padding-bottom: 100%;
+            overflow: hidden;
+            border: 1px solid #FFFFFF;
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .gallery-thumbnail:hover {
+            transform: scale(1.02);
+            opacity: 0.85;
+        }
+
+        .gallery-thumbnail img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 1rem;
+                gap: 1.5rem;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            .hero-name {
+                font-size: 3rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .gallery-title {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+
+            .intro-section {
+                padding: 3rem 1.5rem;
+            }
+
+            .intro-text {
+                font-size: 1rem;
+            }
+        }
+
+        /* Scroll-to-top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 44px;
+            height: 44px;
+            background: #FFFFFF;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.2s ease;
+            z-index: 99;
+        }
+
+        .scroll-to-top.show {
+            opacity: 0.8;
+            pointer-events: auto;
+        }
+
+        .scroll-to-top:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .scroll-to-top::before {
+            content: '↑';
+            color: #000000;
+            font-size: 1.3rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem 0.75rem;
+                gap: 1rem;
+            }
+            .scroll-to-top {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 40px;
+                height: 40px;
+            }
+
+            nav a {
+                font-size: 0.75rem;
+                letter-spacing: 0.3px;
+            }
+
+            .hero-name {
+                font-size: 2rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.1rem;
+            }
+
+            .gallery-title {
+                font-size: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .intro-section {
+                padding: 2rem 1rem;
+            }
+
+            .intro-text {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"></button>
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="main-nav">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰</button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true">
+        <div class="nav-overlay-inner">
+            <button class="nav-overlay-close" id="closeMenu" aria-label="Close navigation menu">×</button>
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            const nav = document.getElementById('main-nav');
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const links = nav.querySelectorAll('a');
+            links.forEach(link => {
+                const href = link.getAttribute('href');
+                if(href === currentPage || (currentPage === '' && href === 'index.html')) {
+                    link.classList.add('active');
+                }
+            });
+        })();
+
+        // Scroll-triggered fade-in animations
+        (function(){
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.scroll-fade').forEach(el => {
+                observer.observe(el);
+            });
+        })();
+
+        // Scroll-to-top button
+        (function(){
+            const btn = document.getElementById('scrollToTop');
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 400) {
+                    btn.classList.add('show');
+                } else {
+                    btn.classList.remove('show');
+                }
+            });
+            btn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+
+        // Mobile hamburger menu
+        (function(){
+            const menuToggle = document.getElementById('menuToggle');
+            const navOverlay = document.getElementById('navOverlay');
+            const closeMenu = document.getElementById('closeMenu');
+            const overlayLinks = navOverlay.querySelectorAll('a');
+
+            function openMenu(){
+                navOverlay.classList.add('show');
+                navOverlay.setAttribute('aria-hidden','false');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeMenuOverlay(){
+                navOverlay.classList.remove('show');
+                navOverlay.setAttribute('aria-hidden','true');
+                document.body.style.overflow = '';
+            }
+
+            menuToggle.addEventListener('click', openMenu);
+            closeMenu.addEventListener('click', closeMenuOverlay);
+            overlayLinks.forEach(link => link.addEventListener('click', closeMenuOverlay));
+
+            window.addEventListener('keydown', (event) => {
+                if(event.key === 'Escape' && navOverlay.classList.contains('show')) {
+                    closeMenuOverlay();
+                }
+            });
+        })();
+    </script>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <a href="index.html" style="text-decoration:none;cursor:pointer">
+                <h1 class="hero-name">Karina</h1>
+            </a>
+            <p class="hero-tagline">Capturing Love Stories</p>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro-section">
+        <p class="intro-text">
+            Every love story is unique and deserves to be told beautifully. With a passion for authentic moments and timeless elegance, I specialize in capturing the essence of your wedding day — the laughter, the tears, and the connections that matter most. Let me preserve your memories in stunning black and white photography that speaks to the heart.
+        </p>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <h2 class="gallery-title scroll-fade">Recent Work</h2>
+        <div class="gallery-grid">
+            <!-- Thumbnail 1 -->
+            <div class="gallery-thumbnail">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%23222222' width='400' height='400'/><text x='200' y='200' font-family='Arial' font-size='24' fill='%23666666' text-anchor='middle' dominant-baseline='middle'>Photo 1</text></svg>" alt="Wedding photo 1">
+            </div>
+            <!-- Thumbnail 2 -->
+            <div class="gallery-thumbnail">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%23333333' width='400' height='400'/><text x='200' y='200' font-family='Arial' font-size='24' fill='%23777777' text-anchor='middle' dominant-baseline='middle'>Photo 2</text></svg>" alt="Wedding photo 2">
+            </div>
+            <!-- Thumbnail 3 -->
+            <div class="gallery-thumbnail">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect fill='%23242424' width='400' height='400'/><text x='200' y='200' font-family='Arial' font-size='24' fill='%23696969' text-anchor='middle' dominant-baseline='middle'>Photo 3</text></svg>" alt="Wedding photo 3">
+            </div>
+        </div>
+    </section>
+</body>
+</html>

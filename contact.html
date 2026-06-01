@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Contact — Karina</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='36' fill='%23fff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+    <link href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&family=Pinyon+Script&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        html,body{height:100%}
+        body{
+            background:#000000;
+            color:#ffffff;
+            font-family:'DM Sans',sans-serif;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            line-height:1.6;
+        }
+        /* Ensure all media scale responsively to avoid horizontal overflow on small screens */
+        img, picture, video {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* Navigation */
+        nav{position:fixed;top:0;width:100%;padding:1.25rem 2rem;display:flex;justify-content:center;gap:2.5rem;z-index:120;background:transparent}
+        nav a{color:#fff;text-decoration:none;font-weight:500;font-size:0.95rem;transition:opacity .2s;border-bottom:2px solid transparent;padding-bottom:2px}
+        nav a:hover{opacity:.7}
+        nav a.active{opacity:.6;border-bottom:2px solid #fff}
+
+        .menu-toggle{display:none;position:absolute;right:1.5rem;top:1.25rem;background:transparent;border:none;color:#fff;font-size:1.9rem;cursor:pointer;z-index:130}
+        .nav-links{display:flex;gap:2.5rem;align-items:center}
+        .nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.98);display:flex;justify-content:center;align-items:center;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-20px);transition:opacity .35s ease,transform .35s ease,visibility .35s ease;z-index:125}
+        .nav-overlay.show{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+        .nav-overlay-inner{display:flex;flex-direction:column;gap:2rem;align-items:center;text-align:center}
+        .nav-overlay-inner a{color:#fff;text-decoration:none;font-size:2rem;letter-spacing:1px}
+        .nav-overlay-inner a:hover{opacity:.7}
+        .nav-overlay-close{position:absolute;top:1.5rem;right:1.5rem;background:transparent;border:none;color:#fff;font-size:2rem;cursor:pointer}
+
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        .scroll-fade{opacity:0;animation:fadeInUp .8s ease-out forwards}
+
+        main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding-top:4.5rem;padding-bottom:4rem}
+
+        .contact-wrap{width:100%;max-width:680px;padding:3.5rem 1.25rem;opacity:0;animation:fadeInUp .8s ease-out .1s forwards}
+        .contact-card{text-align:center}
+
+        .form-title{font-family:'Viaoda Libre',serif;font-size:2.4rem;margin-bottom:1rem}
+        .form-sub{font-family:'Pinyon Script',cursive;font-size:1.05rem;margin-bottom:2rem;opacity:.95}
+
+        form{display:flex;flex-direction:column;gap:1.25rem}
+
+        .field{
+            background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.75);padding:.65rem 0;color:rgba(255,255,255,0.95);font-size:1rem
+        }
+        .field::placeholder{color:rgba(255,255,255,0.6)}
+        .field:focus{outline:none;color:#ffffff;border-bottom:2px solid rgba(255,255,255,1)}
+
+        textarea.field{min-height:160px;resize:vertical;padding-top:.6rem}
+
+        .actions{display:flex;justify-content:center;margin-top:0.5rem}
+        .submit-btn{background:#ffffff;color:#000000;border:none;padding:.9rem 1.6rem;font-weight:600;cursor:pointer;border-radius:2px;transition:all .18s ease}
+        .submit-btn:hover{background:#000000;color:#ffffff;border:1px solid #ffffff}
+
+        .instagram{display:flex;justify-content:center;margin-top:1.5rem}
+        .instagram a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;opacity:.98}
+        .instagram svg{width:20px;height:20px;fill:#fff;display:block}
+
+        /* Scroll-to-top button */
+        .scroll-to-top{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:#fff;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .2s ease;z-index:99}
+        .scroll-to-top.show{opacity:.8;pointer-events:auto}
+        .scroll-to-top:hover{opacity:1;transform:translateY(-3px)}
+        .scroll-to-top::before{content:'↑';color:#000;font-size:1.3rem;font-weight:bold;line-height:1}
+        @media (max-width:600px){.scroll-to-top{bottom:1.5rem;right:1.5rem;width:40px;height:40px}}
+
+        .thankyou{display:none;padding:2rem 1rem;text-align:center;font-size:1.05rem}
+        .thankyou.show{display:block}
+
+        @media (max-width:720px){.nav-links{display:none}.menu-toggle{display:flex}nav{justify-content:flex-end;padding:1rem 1rem}}
+        @media (max-width:600px){.form-title{font-size:1.8rem}.contact-wrap{padding:2rem .75rem}.instagram{margin-top:1rem}}
+    </style>
+</head>
+<body>
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"></button>
+
+    <nav id="main-nav" class="main-nav">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰</button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true">
+        <div class="nav-overlay-inner">
+            <button class="nav-overlay-close" id="closeMenu" aria-label="Close navigation menu">×</button>
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            const nav = document.getElementById('main-nav');
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const links = nav.querySelectorAll('a');
+            links.forEach(link => {
+                const href = link.getAttribute('href');
+                if(href === currentPage || (currentPage === '' && href === 'index.html')) {
+                    link.classList.add('active');
+                }
+            });
+        })();
+
+        // Mobile hamburger menu
+        (function(){
+            const menuToggle = document.getElementById('menuToggle');
+            const navOverlay = document.getElementById('navOverlay');
+            const closeMenu = document.getElementById('closeMenu');
+            const overlayLinks = navOverlay.querySelectorAll('a');
+
+            function openMenu(){
+                navOverlay.classList.add('show');
+                navOverlay.setAttribute('aria-hidden','false');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeMenuOverlay(){
+                navOverlay.classList.remove('show');
+                navOverlay.setAttribute('aria-hidden','true');
+                document.body.style.overflow = '';
+            }
+
+            menuToggle.addEventListener('click', openMenu);
+            closeMenu.addEventListener('click', closeMenuOverlay);
+            overlayLinks.forEach(link => link.addEventListener('click', closeMenuOverlay));
+
+            window.addEventListener('keydown', (event) => {
+                if(event.key === 'Escape' && navOverlay.classList.contains('show')) {
+                    closeMenuOverlay();
+                }
+            });
+        })();
+    </script>
+
+    <main>
+        <div class="contact-wrap">
+            <div class="contact-card">
+                <a href="index.html" style="text-decoration:none;color:#fff;display:inline-block;font-family:'Viaoda Libre',serif;font-size:2rem;margin-bottom:1rem">
+                    Karina
+                </a>
+                <h1 class="form-title">Let's talk</h1>
+                <div class="form-sub">Tell me about your wedding day</div>
+
+                <form id="contact-form" novalidate>
+                    <input class="field" type="text" name="name" placeholder="Your name" required>
+                    <input class="field" type="email" name="email" placeholder="Email address" required>
+                    <textarea class="field" name="message" placeholder="Message" required></textarea>
+                    <div class="actions">
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </div>
+                </form>
+
+                <div id="thankyou" class="thankyou" role="status" aria-live="polite">
+                    Thank you. I'll be in touch soon.
+                </div>
+
+                <div class="instagram">
+                    <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.1A4.9 4.9 0 1 0 16.9 13 4.9 4.9 0 0 0 12 8.1zM18.5 6.5a1.2 1.2 0 1 1-1.2-1.2 1.2 1.2 0 0 1 1.2 1.2z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function(){
+            const form = document.getElementById('contact-form');
+            const thank = document.getElementById('thankyou');
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                // Simple client-side validation
+                const name = form.name.value.trim();
+                const email = form.email.value.trim();
+                const msg = form.message.value.trim();
+                if(!name || !email || !msg){
+                    // add a subtle shake or focus first invalid field
+                    if(!name) form.name.focus();
+                    else if(!email) form.email.focus();
+                    else form.message.focus();
+                    return;
+                }
+                form.style.display = 'none';
+                thank.classList.add('show');
+            });
+        })();
+
+        // Scroll-triggered fade-in animations
+        (function(){
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.scroll-fade').forEach(el => {
+                observer.observe(el);
+            });
+        })();
+
+        // Scroll-to-top button
+        (function(){
+            const btn = document.getElementById('scrollToTop');
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 400) {
+                    btn.classList.add('show');
+                } else {
+                    btn.classList.remove('show');
+                }
+            });
+            btn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+    </script>
+</body>
+</html>
